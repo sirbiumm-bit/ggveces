@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* Prevent horizontal overflow */
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Custom styles */
+@layer components {
+  .glass-effect {
+    @apply backdrop-blur-md bg-white/5 border border-white/10;
+  }
+  
+  .gradient-border {
+    @apply border-2 border-transparent bg-gradient-to-br from-gray-800 to-black bg-clip-padding;
+  }
+  
+  .slot-reel {
+    animation: spin 0.1s linear infinite;
+  }
+  
+  @keyframes spin {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-20px); }
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-600;
+}
+
+/* Selection color */
+::selection {
+  @apply bg-white text-black;
+}
